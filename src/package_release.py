@@ -37,6 +37,8 @@ RUNTIME = {
 }
 SOURCE = RUNTIME | {
     ".gitattributes",
+    ".github/workflows/hacs.yaml",
+    ".github/workflows/hassfest.yaml",
     ".gitignore",
     "LICENSE",
     "README.md",

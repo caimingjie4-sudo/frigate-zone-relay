@@ -8,7 +8,7 @@ Zone Relay 把 Frigate 的人员事件转为 Home Assistant 的区域占用和�
 
 ## 先试回放
 
-直接打开单文件 `zone-relay-0.1.0-replay.html`，点击右上角的中文切换按钮。也可以在源码目录用 Python 3.11 或更高版本生成中文版，无需安装依赖。
+直接打开单文件 `zone-relay-0.1.1-replay.html`，点击右上角的中文切换按钮。也可以在源码目录用 Python 3.11 或更高版本生成中文版，无需安装依赖。
 
 ```sh
 python -B src/replay.py --out build/replay --lang zh
@@ -20,7 +20,7 @@ python -B src/replay.py --out build/replay --lang zh
 
 需要 Home Assistant Core 2026.12 或更高版本、已配置好的 MQTT 集成，以及正在向同一消息服务发送[人员和区域事件](https://docs.frigate.video/integrations/mqtt/)的 Frigate。按实际配置同步两端时钟。已用 Core 2026.12.0 和 2026.12.4 验证手动安装。其他版本、真实摄像机和 Marketplace 在线安装尚未验证。
 
-1. 先备份 HA 配置。解开 `zone-relay-0.1.0.zip`，将其中的 `custom_components/zone_relay` 复制到 HA 配置目录下的同名位置。使用源码时直接复制同一目录。确认 `configuration.yaml` 旁的 `custom_components/zone_relay/manifest.json` 存在。
+1. 先备份 HA 配置。解开 `zone-relay-0.1.1.zip`，将其中的 `custom_components/zone_relay` 复制到 HA 配置目录下的同名位置。使用源码时直接复制同一目录。确认 `configuration.yaml` 旁的 `custom_components/zone_relay/manifest.json` 存在。
 2. 重启 HA，进入「设置 → 设备与服务 → 添加集成」，搜索 **Zone Relay**。
 3. 输入摄像机编号、区域编号和 MQTT 主题前缀。合成示例使用 `demo_cam`、`entry`、`frigate`。以 Frigate 配置中的原始编号为准，区分大小写。每个区域单独添加，使用 HA 已配置的 MQTT 连接。
 4. 在该设备页核对实体。初次启动、调整设置或重连后，要等新的有效观测。移除时先在 HA 删除配置条目。所有区域都删除后，如需卸载文件，仅移除 `custom_components/zone_relay` 并重启。

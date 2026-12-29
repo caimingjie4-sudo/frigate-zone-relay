@@ -8,7 +8,7 @@ Zone Relay turns Frigate person events into Home Assistant occupancy and entry s
 
 ## Try the replay
 
-Open the single file `zone-relay-0.1.0-replay.html`, or generate it from source using Python 3.11 or newer and the standard library.
+Open the single file `zone-relay-0.1.1-replay.html`, or generate it from source using Python 3.11 or newer and the standard library.
 
 ```sh
 python -B src/replay.py --out build/replay
@@ -20,7 +20,7 @@ Open `build/replay/index.html`. Compare cases 1 and 8, then change the hold from
 
 Use Home Assistant Core 2026.12 or newer with its MQTT integration configured and Frigate publishing [person and zone events](https://docs.frigate.video/integrations/mqtt/) to the same broker. Keep both clocks synchronized. Manual installation was tested with Core 2026.12.0 and 2026.12.4. Other versions, physical cameras and online Marketplace installation remain unverified.
 
-1. Back up the HA configuration. Extract `zone-relay-0.1.0.zip` and copy `custom_components/zone_relay` into the same location under the HA configuration directory. The same folder is available in the source tree. Check that `custom_components/zone_relay/manifest.json` is present relative to `configuration.yaml`.
+1. Back up the HA configuration. Extract `zone-relay-0.1.1.zip` and copy `custom_components/zone_relay` into the same location under the HA configuration directory. The same folder is available in the source tree. Check that `custom_components/zone_relay/manifest.json` is present relative to `configuration.yaml`.
 2. Restart HA. Under **Settings → Devices & services → Add integration**, search for **Zone Relay**.
 3. Enter a camera ID, zone ID and MQTT topic prefix. The examples use `demo_cam`, `entry` and `frigate`. Use exact, case-sensitive IDs from the Frigate configuration. Add an entry per zone. Each entry reuses the HA MQTT connection.
 4. Check the device page. Setup, options changes and reconnects require fresh observations. To remove a zone, delete its HA config entry. After removing all entries, you can remove just `custom_components/zone_relay` and restart HA.
