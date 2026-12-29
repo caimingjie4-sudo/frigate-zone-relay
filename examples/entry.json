@@ -1,0 +1,27 @@
+{
+  "type": "new",
+  "before": {
+    "id": "A",
+    "camera": "demo_cam",
+    "label": "person",
+    "frame_time": 1700000000.8,
+    "start_time": 1700000000.8,
+    "end_time": null,
+    "false_positive": false,
+    "current_zones": ["entry"],
+    "entered_zones": ["entry"],
+    "box": [182, 94, 260, 238]
+  },
+  "after": {
+    "id": "A",
+    "camera": "demo_cam",
+    "label": "person",
+    "frame_time": 1700000000.8,
+    "start_time": 1700000000.8,
+    "end_time": null,
+    "false_positive": false,
+    "current_zones": ["entry"],
+    "entered_zones": ["entry"],
+    "box": [182, 94, 260, 238]
+  }
+}

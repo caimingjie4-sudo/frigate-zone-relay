@@ -1,0 +1,69 @@
+{
+  "title": "Zone Relay",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select a Frigate zone",
+        "description": "Uses your existing Home Assistant MQTT connection. Enter the exact, case-sensitive names from Frigate. Add one entry per zone.",
+        "data": {
+          "camera": "Camera name",
+          "zone": "Zone name",
+          "prefix": "MQTT topic prefix"
+        },
+        "data_description": {
+          "camera": "For example, demo_cam. Do not enter a stream URL or password.",
+          "zone": "For example, entry. Use a zone from current_zones.",
+          "prefix": "Matches mqtt.topic_prefix in Frigate. Defaults to frigate."
+        }
+      }
+    },
+    "error": {
+      "name": "Use 1–128 letters, numbers, underscores, hyphens or dots.",
+      "prefix": "Use literal topic levels separated by /, without wildcards or empty levels."
+    },
+    "abort": {
+      "already_configured": "This prefix, camera and zone are already configured.",
+      "mqtt_missing": "Set up and enable the MQTT integration in Home Assistant, then try again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adjust time windows",
+        "description": "Saving changes clears the current tracking state and waits for a new observation.",
+        "data": {
+          "grace": "Hold after track loss",
+          "max_age": "Maximum event age",
+          "stale": "Evidence timeout"
+        },
+        "data_description": {
+          "grace": "0 disables merging across IDs. Longer holds can merge two different arrivals.",
+          "max_age": "Ignore older person events. Keep both clocks synchronized.",
+          "stale": "Without fresh evidence the state becomes unknown. Silence does not mean clear."
+        }
+      }
+    },
+    "error": {
+      "stale_too_short": "Evidence timeout must be longer than both other windows."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "occupancy": {
+        "name": "Occupancy"
+      }
+    },
+    "event": {
+      "entry": {
+        "name": "Entry",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "entry": "Entry"
+            }
+          }
+        }
+      }
+    }
+  }
+}

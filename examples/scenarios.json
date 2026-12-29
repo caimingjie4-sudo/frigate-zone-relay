@@ -1,0 +1,151 @@
+[
+  {
+    "key":"split",
+    "title":["One visit, two IDs","同一人换了跟踪编号"],
+    "lesson":["Track A ends in the zone. B appears one second later, almost on top of A. A short hold can prevent a second alert.","A 在区域内丢失，一秒后 B 在几乎同一位置出现。短暂保留占用可以避免重复提醒。"],
+    "truth":{"v1":0.8},
+    "focus":4,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":182,"visit":"v1","review":"R"},
+      {"t":2,"op":"update","id":"A","x":217},
+      {"t":3,"op":"end","id":"A","x":222},
+      {"t":4,"op":"new","id":"B","x":231,"visit":"v1","review":"R"},
+      {"t":5,"op":"update","id":"B","x":358},
+      {"t":6,"op":"exit","id":"B","x":531},
+      {"t":8,"op":"tick"}
+    ]
+  },
+  {
+    "key":"pair",
+    "title":["Two people together","第二个人紧跟进入"],
+    "lesson":["B enters while A is still inside. The occupancy sensor stays on. A second entry event can still trigger a reminder.","A 还在区域里，B 随后进入。占用始终为开，第二次进入仍可以单独触发提醒。"],
+    "truth":{"v1":0.8,"v2":2.8},
+    "focus":3,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":166,"visit":"v1","review":"R"},
+      {"t":2,"op":"update","id":"A","x":202},
+      {"t":3,"op":"new","id":"B","x":415,"visit":"v2","review":"R"},
+      {"t":4,"op":"exit","id":"B","x":528},
+      {"t":5,"op":"exit","id":"A","x":26},
+      {"t":6,"op":"tick"}
+    ]
+  },
+  {
+    "key":"apart",
+    "title":["New arrival across the zone","另一人从远处进入"],
+    "lesson":["A is lost near the left edge. B appears on the right before the hold ends. Their boxes do not overlap, so B gets a new alert.","A 在左侧丢失，保留期间 B 从右侧进入。两框没有重叠，B 会单独触发提醒。"],
+    "truth":{"v1":0.8,"v2":3.8},
+    "focus":3,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":184,"visit":"v1","review":"R"},
+      {"t":2,"op":"end","id":"A","x":171},
+      {"t":4,"op":"new","id":"B","x":422,"visit":"v2","review":"R"},
+      {"t":5,"op":"exit","id":"B","x":531},
+      {"t":6,"op":"tick"},
+      {"t":10,"op":"tick"}
+    ]
+  },
+  {
+    "key":"return",
+    "title":["Exit and re-entry","明确离开后折返"],
+    "lesson":["One track crosses out and back in. Its ID stays the same. The observed crossing makes the second entry distinct.","同一编号先离开再回来。区域边界有明确的进出记录，所以折返仍算一次新进入。"],
+    "truth":{"v1":0.8,"v2":4.8},
+    "focus":4,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":179,"visit":"v1","review":"R"},
+      {"t":2,"op":"update","id":"A","x":355},
+      {"t":3,"op":"exit","id":"A","x":531},
+      {"t":5,"op":"update","id":"A","x":390,"visit":"v2"},
+      {"t":7,"op":"exit","id":"A","x":528}
+    ]
+  },
+  {
+    "key":"replay",
+    "title":["Old packets arrive late","旧消息与乱序到达"],
+    "lesson":["A retained packet, a duplicate, an update from before the exit and a very old event must not start new visits.","保留消息、重复包、离开前的迟到更新和过期事件都不应触发新的进入提醒。"],
+    "truth":{"v1":1.8},
+    "focus":5,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"X","x":296,"retain":true},
+      {"t":2,"op":"new","id":"A","x":260,"visit":"v1","review":"R"},
+      {"t":3,"op":"new","id":"A","x":260,"source":1.8,"visit":"v1"},
+      {"t":4,"op":"exit","id":"A","x":532},
+      {"t":5,"op":"update","id":"A","source":2.2,"x":355,"visit":"v1"},
+      {"t":6,"op":"new","id":"Y","x":260,"source":-15},
+      {"t":7,"op":"tick"}
+    ]
+  },
+  {
+    "key":"disconnect",
+    "title":["Broker drops out","断线与恢复"],
+    "lesson":["The broker goes offline. Recovery alone cannot certify an empty zone. A fresh update can restore presence without a new entry.","消息服务中断时状态不可用。重连后先等新观测，旧包不能触发提醒。新更新可恢复占用，无需再次提醒。"],
+    "truth":{"v1":0.8},
+    "focus":4,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":190,"visit":"v1","review":"R"},
+      {"t":2,"op":"offline","gap":true},
+      {"t":4,"op":"online","gap":true},
+      {"t":5,"op":"new","id":"B","x":300,"source":3.5,"gap":true},
+      {"t":6,"op":"update","id":"A","x":315,"visit":"v1"},
+      {"t":8,"op":"exit","id":"A","x":530}
+    ]
+  },
+  {
+    "key":"expiry",
+    "title":["End, hold and silence","保留到期与长期静默"],
+    "lesson":["The hold expires first. Long silence then makes even the clear state too old to trust. Steps use the printed times.","短时保留到期后显示无人。继续静默到观测超时，原先的无人状态也失效。回放按消息步进，时间看标注。"],
+    "truth":{"v1":0.8},
+    "focus":4,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":220,"visit":"v1","review":"R"},
+      {"t":2,"op":"end","id":"A","x":280},
+      {"t":4,"op":"tick"},
+      {"t":6,"op":"tick"},
+      {"t":10,"op":"tick"},
+      {"t":182,"op":"tick","gap":true}
+    ]
+  },
+  {
+    "key":"lookalike",
+    "boundary":true,
+    "title":["Different people, same spot","同一个位置换了人"],
+    "lesson":["These packets are identical to the first case, but the visitor changed. The same merge now misses one entry. Set the hold to zero to prefer extra alerts.","消息和第一个场景完全相同，实际却换了人。合并会漏掉一次进入。更担心漏报时，可以把保留时间调成 0 秒。"],
+    "truth":{"v1":0.8,"v2":3.8},
+    "focus":4,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":182,"visit":"v1","review":"R"},
+      {"t":2,"op":"update","id":"A","x":217},
+      {"t":3,"op":"end","id":"A","x":222},
+      {"t":4,"op":"new","id":"B","x":231,"visit":"v2","review":"R"},
+      {"t":5,"op":"update","id":"B","x":358},
+      {"t":6,"op":"exit","id":"B","x":531},
+      {"t":8,"op":"tick"}
+    ]
+  },
+  {
+    "key":"no_box",
+    "boundary":true,
+    "title":["Missing position","缺少位置框"],
+    "lesson":["The same visitor gets a new ID with no box. There is too little evidence to merge, so one extra alert gets through.","同一人换了编号，新消息缺少位置框。证据不足时系统保留提醒，因此会多提醒一次。"],
+    "truth":{"v1":0.8},
+    "focus":3,
+    "steps":[
+      {"t":0,"op":"online"},
+      {"t":1,"op":"new","id":"A","x":235,"visit":"v1","review":"R"},
+      {"t":2,"op":"end","id":"A","x":245},
+      {"t":3,"op":"new","id":"B","visit":"v1","review":"R"},
+      {"t":4,"op":"update","id":"B","x":250},
+      {"t":5,"op":"exit","id":"B","x":533},
+      {"t":6,"op":"tick"},
+      {"t":10,"op":"tick"}
+    ]
+  }
+]

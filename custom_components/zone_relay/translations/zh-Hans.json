@@ -1,0 +1,69 @@
+{
+  "title": "Zone Relay",
+  "config": {
+    "step": {
+      "user": {
+        "title": "选择一个 Frigate 区域",
+        "description": "只读取 Home Assistant 已连接的 MQTT。填写 Frigate 配置中的原始名称，区分大小写。每个条目监测一个区域。",
+        "data": {
+          "camera": "摄像机名称",
+          "zone": "区域名称",
+          "prefix": "MQTT 主题前缀"
+        },
+        "data_description": {
+          "camera": "例如 demo_cam。请勿填入视频链接或密码。",
+          "zone": "例如 entry。使用 current_zones 中的区域名称。",
+          "prefix": "对应 Frigate 的 mqtt.topic_prefix，默认 frigate。"
+        }
+      }
+    },
+    "error": {
+      "name": "请输入 1–128 个字母、数字、下划线、短横线或点。",
+      "prefix": "使用具体的主题前缀，各级用 / 分隔，不能用通配符或空级。"
+    },
+    "abort": {
+      "already_configured": "该 MQTT 前缀、摄像机和区域已配置。",
+      "mqtt_missing": "请先在 Home Assistant 中配置并启用 MQTT 集成，然后重试。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "调整时间窗口",
+        "description": "保存更改会清空当前跟踪状态，等待新的观测。",
+        "data": {
+          "grace": "短暂丢失时保留占用",
+          "max_age": "可接受的消息年龄上限",
+          "stale": "观测超时"
+        },
+        "data_description": {
+          "grace": "0 秒关闭跨编号合并。时间越长，越可能合并两位不同的进入者。",
+          "max_age": "丢弃过旧的人员事件，需两端时钟同步。",
+          "stale": "没有新鲜观测时改为未知，不能据此断定区域无人。"
+        }
+      }
+    },
+    "error": {
+      "stale_too_short": "观测超时必须大于另两个时间窗口。"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "occupancy": {
+        "name": "人员占用"
+      }
+    },
+    "event": {
+      "entry": {
+        "name": "进入事件",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "entry": "进入"
+            }
+          }
+        }
+      }
+    }
+  }
+}
